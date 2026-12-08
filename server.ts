@@ -55,9 +55,11 @@ async function startServer() {
 
   // API Status Check
   app.get('/api/health', (req, res) => {
+    const isMongoConnected = mongoose.connection.readyState === 1;
     res.json({ 
       status: 'ok', 
-      dbConnected: mongoose.connection.readyState === 1 || true
+      dbConnected: isMongoConnected,
+      storage: isMongoConnected ? 'mongodb' : 'local_store'
     });
   });
 
