@@ -1,0 +1,11 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+*.flag
+uploads/
+clean_database.json
+.env*
+!.env.example
